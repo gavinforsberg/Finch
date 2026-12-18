@@ -1,0 +1,214 @@
+.p-area {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.p-area .panel {
+  min-width: 0;
+}
+.p-area h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.p-tools, .p-tools > .row, .p-header, .p-header > .row, .p-area .tabs {
+  flex-wrap: wrap;
+}
+.p-tools .tabs {
+  margin: 0;
+}
+.p-header {
+  margin-bottom: 18px;
+}
+.p-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 2px 0 22px;
+  font-variant-numeric: tabular-nums;
+  gap: 16px;
+}
+.p-stats > div + div {
+  border-left: 1px solid #e2e7ec;
+  padding-left: 18px;
+}
+.p-stats span {
+  font-size: 12px;
+}
+.p-stats strong {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: clamp(17px, 1.5vw, 22px);
+  overflow-wrap: anywhere;
+}
+.p-area td small {
+  display: block;
+  margin-top: 4px;
+}
+.p-area .table-wrap {
+  overflow-x: auto;
+}
+.p-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.p-progress {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 140px;
+}
+.p-meter {
+  flex: 1;
+  height: 6px;
+  background: #e8edef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.p-meter span {
+  display: block;
+  height: 100%;
+  background: #087b67;
+}
+.p-over .p-meter span {
+  background: #c45348;
+}
+.p-note {
+  margin: 16px 0 0;
+  line-height: 1.55;
+  font-size: 12px;
+}
+.p-note + .table-wrap {
+  margin-top: 18px;
+}
+.p-empty {
+  padding: 24px 0;
+  margin: 0;
+  text-align: center;
+  border-top: 1px solid #e2e7ec;
+}
+.p-deduction {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.p-deduction + .p-deduction {
+  margin-top: 10px;
+}
+.p-deduction label, .p-deduction input {
+  min-width: 0;
+  width: 100%;
+}
+.p-deduction .link {
+  margin-bottom: 8px;
+}
+.p-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: #e1e7eb;
+  border: 1px solid #e1e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.p-calendar > strong {
+  padding: 9px 4px;
+  text-align: center;
+  color: #51616e;
+  font-size: 12px;
+  font-weight: 500;
+  background: #f7f9fb;
+}
+.p-calendar .p-off {
+  background: #f7f9fb;
+}
+.p-calendar .p-tile {
+  min-height: 90px;
+  padding: 6px;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 4px;
+  background: white;
+  color: #435263;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  border-radius: 0;
+  min-width: 0;
+}
+.p-calendar button.p-tile:hover, .p-calendar button.p-tile:focus-visible {
+  background: #f0f8f6;
+  cursor: pointer;
+}
+.p-day {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-weight: 500;
+}
+.p-today .p-day {
+  background: #087b67;
+  color: white;
+  border-radius: 50%;
+}
+.p-event {
+  display: block;
+  width: 100%;
+  color: #315688;
+  background: #edf4ff;
+  border-radius: 4px;
+  padding: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.p-event.p-in {
+  color: #086653;
+  background: #e7f6f1;
+}
+.p-event span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-forecast {
+  margin: 16px 0;
+  font-size: 12px;
+}
+.p-forecast svg {
+  display: block;
+  width: 100%;
+  height: 140px;
+  margin: 6px 0;
+}
+@media (max-width: 700px) {
+  .p-stats { gap: 8px; }
+  .p-stats > div + div { padding-left: 8px; }
+  .p-calendar .p-tile { min-height: 60px; padding: 3px; gap: 2px; }
+  .p-calendar .p-event {
+    width: 18px;
+    height: 5px;
+    padding: 0;
+    font-size: 0;
+    background: currentColor;
+    border-radius: 5px;
+    align-self: center;
+  }
+  .p-calendar .p-day { align-self: center; }
+  .p-day { font-size: 11px; }
+}
+@media (max-width: 510px) {
+  .p-stats { grid-template-columns: 1fr; }
+  .p-stats > div + div { padding: 0; border: none; }
+  .p-stats > div { display: flex; align-items: center; justify-content: space-between; }
+  .p-stats strong { margin: 0; }
+  .p-calendar > strong { font-size: 10px; }
+}

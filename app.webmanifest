@@ -1,0 +1,16 @@
+{
+  "name": "Finch Personal Finance",
+  "short_name": "Finch",
+  "description": "Track accounts, spending, investments and budgets on this device.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#087b67",
+  "background_color": "#f5f7fa",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
