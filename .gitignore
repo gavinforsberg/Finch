@@ -1,0 +1,10 @@
+node_modules/
+.cache/
+dist/
+.DS_Store
+*.finch*
+*.sqlite*
+*.log
+.env*
+Thumbs.db
+__pycache__/

@@ -1,0 +1,201 @@
+.x-area {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  color: inherit;
+  min-width: 0;
+}
+.x-area .panel, .x-area .table-wrap, .x-area form, .x-area .tabs {
+  min-width: 0;
+}
+.x-area .tabs, .x-area .row {
+  flex-wrap: wrap;
+}
+.x-area h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.x-area .x-head {
+  margin-bottom: 16px;
+}
+.x-area .x-compare {
+  margin: 24px 0 12px;
+}
+.x-area p, .x-area summary {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.x-area summary {
+  margin: 18px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.x-area .table-wrap {
+  overflow-x: auto;
+}
+.x-area td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.x-area td .row {
+  gap: 6px;
+}
+.x-area td .btn {
+  white-space: nowrap;
+}
+.x-area td small {
+  display: block;
+  margin-top: 4px;
+}
+.x-area .x-empty {
+  margin: 14px 0 0;
+  padding: 24px 4px;
+  border-top: 1px solid #e5e9ed;
+  text-align: center;
+}
+.x-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.x-metrics > div {
+  padding-right: 8px;
+  overflow-wrap: anywhere;
+}
+.x-metrics > div + div {
+  padding-left: 18px;
+  border-left: 1px solid #e5e9ed;
+}
+.x-metrics span {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+.x-metrics strong {
+  display: block;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.x-scroll {
+  max-height: 44vh;
+  overflow: auto;
+}
+.x-scroll .table-wrap {
+  overflow: visible;
+}
+.x-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f6f8fa;
+}
+.x-scroll td, .x-scroll th {
+  text-align: right;
+  white-space: nowrap;
+}
+.x-scroll td:first-child, .x-scroll th:first-child {
+  text-align: left;
+}
+.x-plan .x-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  justify-items: start;
+}
+.x-form > .grid2, .x-form > .x-debts {
+  width: 100%;
+}
+.x-form > .grid2 {
+  max-width: 740px;
+}
+.x-form label, .x-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.x-form input, .x-form select, .x-inputs input, .x-note {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.x-note {
+  min-height: 65px;
+  height: auto;
+  resize: vertical;
+}
+.x-inputs {
+  display: grid;
+  align-items: end;
+  gap: 10px;
+}
+.x-inputs + .x-inputs {
+  margin-top: 10px;
+}
+.x-inputs button {
+  align-self: end;
+  margin-bottom: 6px;
+}
+.x-line {
+  grid-template-columns: 2fr 1fr 1fr auto;
+}
+.x-debt {
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+}
+.x-results:not(:empty) {
+  border-top: 1px solid #e5e9ed;
+  padding-top: 6px;
+}
+#paper .x-document {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#paper .x-document .x-parties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18pt;
+  border-top: 2pt solid #087b67;
+  padding-top: 14pt;
+  margin: 14pt 0;
+}
+#paper .x-document h2 {
+  color: #087b67;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10pt;
+  margin: 0 0 8pt;
+}
+#paper .x-document tr, #paper .x-document .x-totals {
+  break-inside: avoid;
+}
+#paper .x-document :is(th,td):not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+#paper .x-document :is(th,td):first-child {
+  white-space: normal;
+}
+#paper .x-document .x-totals {
+  text-align: right;
+  margin: 18pt 0;
+}
+@media (max-width: 880px) {
+  .x-area .x-metrics { gap: 8px; }
+  .x-area .x-metrics > div + div { padding-left: 9px; }
+  .x-debt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .x-inputs button { justify-self: start; }
+}
+@media (max-width: 580px) {
+  .x-line, .x-debt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .x-area .x-form > .grid2, .x-metrics { grid-template-columns: 1fr; }
+  .x-area .x-metrics > div + div, .x-metrics > div + div { border: none; padding-left: 0; }
+  .x-area .x-head { align-items: flex-start; flex-direction: column; }
+}
