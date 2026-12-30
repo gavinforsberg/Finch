@@ -2,19 +2,26 @@
 
 Finch is a personal finance app for Windows, macOS and the mobile web. It uses an account sidebar, a register and a set of reports inspired by Quicken Classic. The desktop edition stores your data in local SQLite files. You can work offline without a Finch account.
 
-[Download Finch 0.1.0](https://github.com/gavinforsberg/Finch/releases/tag/v0.1.0) · [Open the mobile app](https://gavinforsberg.github.io/Finch/)
-
-![Finch overview with fictional accounts and transactions](docs/overview.png)
+[![Latest release](https://img.shields.io/github/v/release/gavinforsberg/Finch)](https://github.com/gavinforsberg/Finch/releases/latest)
+[![Build and tests](https://github.com/gavinforsberg/Finch/actions/workflows/test.yml/badge.svg)](https://github.com/gavinforsberg/Finch/actions/workflows/test.yml)
+[![License](https://img.shields.io/badge/license-MIT-037c61)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Web-3167ed)](#install)
 
 ## Install
 
-| Platform | Download | Getting started |
+| Finch 0.1.0 | Download | Installation |
 | --- | --- | --- |
 | Windows 11 x64 | [Setup EXE](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/Finch-Windows-x64-Setup.exe) | Run the per-user installer. Open Finch from Start. |
 | macOS 13+ Apple silicon and Intel | [Universal ZIP](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/Finch-Mac-Universal.zip) | Extract in Finder and drag Finch.app into Applications. |
 | Phone or tablet | [Installable web app](https://gavinforsberg.github.io/Finch/) | Open in your regular browser. Choose Add to Home Screen or Install App. Reopen once online to finish loading the offline cache. |
 
+[Release notes](https://github.com/gavinforsberg/Finch/releases/tag/v0.1.0) · [Open the mobile app](https://gavinforsberg.github.io/Finch/)
+
 These are unsigned personal builds. macOS notarization and Windows publisher signing are absent. The operating system may warn or block launch. Compare the file hash with [SHA256SUMS.txt](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/SHA256SUMS.txt) before installation. The release also includes a ZIP of the mobile site for self-hosting over HTTPS.
+
+## Overview
+
+<img src="./docs/overview.png" alt="Finch overview with fictional accounts and transactions" width="1000">
 
 ## Move your finances into Finch
 
@@ -72,3 +79,7 @@ Start with a clean checkout, Node.js 24 and Python 3.11 or newer. Place the thre
 | `python tools/checksums.py` | All three outputs |
 
 The scripts stage only allowlisted app files. Outputs go to `dist/`. Keep test profiles, account files, tokens and backups outside source control.
+
+## License
+
+Finch is available under the [MIT License](LICENSE).
