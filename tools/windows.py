@@ -1,6 +1,7 @@
 """Package the desktop-only Finch build with an offline Windows installer."""
 import subprocess, hashlib, base64, zipfile, json
 from pathlib import Path
+subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "updates/release.ps1", "Build"], check=True)
 cache = Path('.cache')
 nsis = cache/'nsis.7z'
 assert base64.b64encode(hashlib.sha512(nsis.read_bytes()).digest()).decode()=='VKMiizYdmNdJOWpRGz4trl4lD++BvYP2irAXpMilheUP0pc93iKlWAoP843Vlraj8YG19CVn0j+dCo/hURz9+Q=='

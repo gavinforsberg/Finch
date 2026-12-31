@@ -9,15 +9,17 @@ Finch is a personal finance app for Windows, macOS and the mobile web. It uses a
 
 ## Install
 
-| Finch 0.1.0 | Download | Installation |
+| Finch 0.2.0 | Download | Installation |
 | --- | --- | --- |
-| Windows 11 x64 | [Setup EXE](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/Finch-Windows-x64-Setup.exe) | Run the per-user installer. Open Finch from Start. |
-| macOS 13+ Apple silicon and Intel | [Universal ZIP](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/Finch-Mac-Universal.zip) | Extract in Finder and drag Finch.app into Applications. |
+| Windows 11 x64 | [Setup EXE](https://github.com/gavinforsberg/Finch/releases/download/v0.2.0/Finch-Windows-x64-Setup.exe) | Run the per-user installer. Open Finch from Start. |
+| macOS (0.1.0) 13+ Apple silicon and Intel | [Universal ZIP](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/Finch-Mac-Universal.zip) | Extract in Finder and drag Finch.app into Applications. |
 | Phone or tablet | [Installable web app](https://gavinforsberg.github.io/Finch/) | Open in your regular browser. Choose Add to Home Screen or Install App. Reopen once online to finish loading the offline cache. |
 
-[Release notes](https://github.com/gavinforsberg/Finch/releases/tag/v0.1.0) · [Open the mobile app](https://gavinforsberg.github.io/Finch/)
+**Windows updates** · Choose **Help → Check for Updates** in Finch 0.2.0 or later. The app checks GitHub only on request. Confirm the download, then save your work and exit Finch when prompted. The updater verifies the signed release manifest and the download’s SHA-256 hash before starting Windows Setup. Older versions need a manual download first.
 
-These are unsigned personal builds. macOS notarization and Windows publisher signing are absent. The operating system may warn or block launch. Compare the file hash with [SHA256SUMS.txt](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/SHA256SUMS.txt) before installation. The release also includes a ZIP of the mobile site for self-hosting over HTTPS.
+[Release notes](https://github.com/gavinforsberg/Finch/releases/tag/v0.2.0) · [Open the mobile app](https://gavinforsberg.github.io/Finch/)
+
+These are unsigned personal builds. macOS notarization and Windows publisher signing are absent. The operating system may warn or block launch. Compare the file hash with [SHA256SUMS.txt](https://github.com/gavinforsberg/Finch/releases/download/v0.2.0/SHA256SUMS.txt) before installation. [Finch Mobile 0.1.0](https://github.com/gavinforsberg/Finch/releases/download/v0.1.0/Finch-Mobile.zip) is available for self-hosting over HTTPS.
 
 ## Overview
 
@@ -56,6 +58,8 @@ On mobile, the app runs in the browser and uses IndexedDB with up to 12 automati
 - **Phone or manual transfer** — use **Send encrypted copy** and save the `.finchsync` file somewhere accessible to your other device. Use **Receive copy**, supply a new local name and enter the transfer password. The received copy is independent. Repeat in the other direction to bring changes back. Bank access stays on the original device.
 
 ## Development
+
+See [Windows update signing](updates/README.md) before publishing a release.
 
 Use Node.js 24 and npm. Desktop runtime dependencies are bundled in Electron. The renderer is sandboxed and communicates through a narrow preload API. Packaging scripts adapt the approach used in [Savor](https://github.com/gavinforsberg/Savor).
 

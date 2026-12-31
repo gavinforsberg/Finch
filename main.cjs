@@ -58,9 +58,9 @@ app.whenReady().then(()=>{
     ...(process.platform==='darwin'?[{role:'appMenu'}]:[]),
     {label:'File',submenu:[{label:'Show data folder',click:handlers.showFolder},{role:'close'}]},
     {role:'editMenu'},{label:'View',submenu:[{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'},{role:'togglefullscreen'}]},
-    {role:'windowMenu'}
+    {role:'windowMenu'}, ...(process.platform === 'win32' ? [{label:'Help', submenu:[{label:'Check for Updates',click:checkForUpdates}]}] : [])
   ]))
-  win=new BrowserWindow({width:1430,height:940,minWidth:880,minHeight:620,show:false,autoHideMenuBar:true,
+  win=new BrowserWindow({width:1430,height:940,minWidth:880,minHeight:620,show:false,autoHideMenuBar:process.platform !== 'win32',
     backgroundColor:'#f5f7fa',icon:path.join(__dirname,'public/icon.png'),webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,preload:path.join(__dirname,'preload.cjs')}})
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
   win.webContents.on('will-navigate',event=>event.preventDefault())
@@ -68,4 +68,13 @@ app.whenReady().then(()=>{
   win.on('closed',()=>{win=null;storage.lock();app.quit()})
   win.loadURL(home)
 })
+}
+
+function checkForUpdates() {
+  const updater = path.join(path.dirname(process.execPath), 'Finch.Update.exe');
+  const child = require('node:child_process').spawn(updater, [String(process.pid)], {
+    detached: true, stdio: 'ignore'
+  });
+  child.once('error', () => dialog.showErrorBox('Check for Updates', 'Use the packaged Windows release to check for updates.'));
+  child.unref();
 }
